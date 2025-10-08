@@ -1,0 +1,35 @@
+<!-- Model viewer card -->
+<div class="mv-box mv-locked" id="mvBox">
+  <model-viewer
+    tabindex="0"
+    id="mvViewer"
+    src="BASURA_COMBINADA.glb"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    shadow-intensity="1"
+    poster="path/to/poster.webp">
+    
+    <!-- Slotted progress bar -->
+    <div class="mv-progress-bar hide" slot="progress-bar">
+      <div class="mv-update-bar"></div>
+    </div>
+
+    <!-- optional AR-button slot (model-viewer handles AR) -->
+    <button slot="ar-button" id="mv-ar-button">View in your space</button>
+
+    <div id="mv-ar-prompt">
+      <img src="ar_hand_prompt.png" alt="">
+    </div>
+  </model-viewer>
+
+  <!-- overlay containing the unlock button -->
+  <div class="mv-unlock-overlay" id="mvUnlockOverlay" aria-hidden="false">
+    <button id="mvUnlockButton" class="mv-unlock-button">Mira por vos mismo</button>
+  </div>
+</div>
+
+<!-- Include model-viewer library (must be before your JS) -->
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<!-- Then include the JavaScript snippet (below) -->
+<script src="path/to/mv-script.js"></script>

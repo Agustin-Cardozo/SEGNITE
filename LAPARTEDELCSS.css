@@ -1,0 +1,93 @@
+/* Container */
+.mv-box {
+  width: 100%;
+  max-width: 1000px;
+  height: 70vh;               /* adjust as needed */
+  margin: 16px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  background: linear-gradient(180deg,#fff,#f7f9fc);
+}
+
+/* model-viewer fills the box */
+.mv-box model-viewer {
+  width: 100%;
+  height: 100%;
+  background-color: #f0f4f8; /* light background to help bright/white models show */
+  transition: filter 350ms ease, transform 250ms ease;
+  position: relative;
+  z-index: 1;
+}
+
+/* locked state: blur + not interactive */
+.mv-box.mv-locked model-viewer {
+  filter: blur(8px) saturate(.95);
+  transform: scale(1.01);
+  pointer-events: none;
+}
+
+/* unlocked clears visual effects */
+.mv-box.mv-unlocked model-viewer {
+  filter: none !important;
+  transform: none !important;
+}
+
+/* overlay that contains the unlock button */
+.mv-unlock-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 22px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.45));
+  backdrop-filter: blur(2px);
+  z-index: 200;        /* above model-viewer */
+  pointer-events: auto; /* allow button clicks */
+}
+
+/* unlock button */
+.mv-unlock-button {
+  background: rgba(255,255,255,0.95);
+  border: 1px solid rgba(0,0,0,0.08);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  color: #111;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  position: relative;
+  z-index: 210;
+}
+.mv-unlock-button:active { transform: translateY(1px); }
+
+/* hide overlay when unlocked */
+.mv-box.mv-unlocked .mv-unlock-overlay { display: none; }
+
+/* progress bar */
+.mv-progress-bar {
+  display: block;
+  width: 33%;
+  max-width: 480px;
+  height: 8%;
+  max-height: 18px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  border-radius: 25px;
+  border: 1px solid rgba(255,255,255,0.9);
+  background-color: rgba(0,0,0,0.5);
+  z-index: 205;
+  overflow: hidden;
+}
+.mv-progress-bar.hide { visibility: hidden; transition: visibility 0.3s; }
+.mv-update-bar {
+  background: rgba(255,255,255,0.95);
+  width: 0%;
+  height: 100%;
+  border-radius: 25px;
+  transition: width 0.3s;
+}
